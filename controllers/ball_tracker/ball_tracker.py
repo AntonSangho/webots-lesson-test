@@ -29,6 +29,19 @@ for motor in (left_motor, right_motor):
 
 width = camera.getWidth()
 height = camera.getHeight()
+print(f"카메라 해상도: {width}x{height}, 시간 간격: {timestep} ms", flush=True)
+
+last_log = -1.0  # 마지막으로 상태를 출력한 시각 (초)
+
+
+def log(message):
+    """상태를 1초에 한 번만 출력합니다. (출력이 너무 많아지지 않게)"""
+    global last_log
+    now = robot.getTime()
+    if now - last_log >= 1.0:
+        last_log = now
+        print(f"[{now:5.1f}s] {message}", flush=True)
+
 
 while robot.step(timestep) != -1:
     # 1) 카메라 영상을 NumPy 배열로 바꿉니다. (BGRA 순서, 4채널)
@@ -55,10 +68,12 @@ while robot.step(timestep) != -1:
 
             # 5) 오차에 비례해서 두 바퀴 속도를 반대로 줍니다.
             turn = P_COEFFICIENT * error
+            log(f"공 발견: 중심 x={center_x:.0f}, 오차={error:+.0f}픽셀, 회전 속도={turn:+.2f}")
             left_motor.setVelocity(max(-MAX_SPEED, min(MAX_SPEED, turn)))
             right_motor.setVelocity(max(-MAX_SPEED, min(MAX_SPEED, -turn)))
             continue
 
     # 공이 보이지 않으면 제자리에서 천천히 돌며 찾습니다.
+    log("공이 보이지 않음: 제자리에서 돌며 찾는 중")
     left_motor.setVelocity(SEARCH_SPEED)
     right_motor.setVelocity(-SEARCH_SPEED)
