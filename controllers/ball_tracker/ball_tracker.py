@@ -34,6 +34,7 @@ print(f"카메라 해상도: {width}x{height}, 시간 간격: {timestep} ms", fl
 last_log = -1.0  # 마지막으로 상태를 출력한 시각 (초)
 
 # 카메라 영상과 빨간색 마스크를 보여 주는 창 (Visualization 탭에 나타납니다).
+# 서비스에 한글 폰트가 없어 창 안의 글자는 영어로 씁니다.
 SHOW_EVERY = 10  # 그리기는 느리므로 10스텝에 한 번만 갱신합니다.
 step_count = 0
 view = mask_view = None
@@ -43,8 +44,8 @@ try:
 
     plt.ion()
     fig, (ax_image, ax_mask) = plt.subplots(1, 2, figsize=(8, 3.5))
-    ax_image.set_title("카메라")
-    ax_mask.set_title("빨간색 마스크")
+    ax_image.set_title("Camera")
+    ax_mask.set_title("Red mask")
     for ax in (ax_image, ax_mask):
         ax.set_xticks([])
         ax.set_yticks([])
