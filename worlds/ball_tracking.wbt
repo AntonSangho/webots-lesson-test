@@ -30,8 +30,8 @@ E-puck {
   camera_width 160
   camera_height 120
 }
-DEF BALL Solid {
-  translation 0.35 0.55 0.04
+DEF BALL Robot {
+  translation 0.27 0.42 0.04
   children [
     Shape {
       appearance PBRAppearance {
@@ -45,4 +45,6 @@ DEF BALL Solid {
     }
   ]
   name "ball"
+  controller "ball_mover"
+  supervisor TRUE
 }

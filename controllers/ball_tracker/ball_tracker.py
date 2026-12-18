@@ -8,7 +8,7 @@ import numpy as np
 from controller import Robot
 
 # 비례 제어 상수: 클수록 빨리 돌지만 너무 크면 흔들립니다.
-P_COEFFICIENT = 0.02  # TODO: 0.005 ~ 0.05 사이에서 바꿔 보세요.
+P_COEFFICIENT = 0.03  # TODO: 0.01 ~ 0.08 사이에서 바꿔 보세요.
 
 # 공을 찾지 못했을 때 제자리에서 도는 속도 (rad/s)
 SEARCH_SPEED = 2.0
