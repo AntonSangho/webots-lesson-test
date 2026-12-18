@@ -1,0 +1,48 @@
+#VRML_SIM R2025a utf8
+
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/objects/backgrounds/protos/TexturedBackground.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/objects/backgrounds/protos/TexturedBackgroundLight.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/objects/floors/protos/RectangleArena.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/robots/gctronic/e-puck/protos/E-puck.proto"
+
+WorldInfo {
+  info [
+    "빨간 공을 카메라로 찾아 바라보는 e-puck 예제입니다."
+    "색상(HSV) 분할로 공을 찾고, 비례(P) 제어로 몸을 돌립니다."
+  ]
+  title "공 추적 (Ball Tracking)"
+}
+Viewpoint {
+  orientation -0.2 0.2 0.96 1.6
+  position -0.9 -1.1 0.9
+}
+TexturedBackground {
+}
+TexturedBackgroundLight {
+}
+RectangleArena {
+  floorSize 2 2
+}
+E-puck {
+  translation 0 0 0
+  rotation 0 0 1 3.14159
+  controller "ball_tracker"
+  camera_width 160
+  camera_height 120
+}
+DEF BALL Solid {
+  translation 0.35 0.55 0.04
+  children [
+    Shape {
+      appearance PBRAppearance {
+        baseColor 1 0 0
+        roughness 1
+        metalness 0
+      }
+      geometry Sphere {
+        radius 0.04
+      }
+    }
+  ]
+  name "ball"
+}
